@@ -20,8 +20,8 @@ A reproducible Google Colab research project combining a **JSON/MongoDB-ready st
 
 ## Visual Diagnostics
 
-### Discounted PV Payoff Distributions
-![Discounted PV Payoff Distributions](assets/pv_payoff_distributions.png)
+### Primary Note Payoff Density & Risk Boundaries
+![Structured Note Payoff Densities & Risk Boundaries](assets/pv_payoff_alternative_violin.png)
 
-### Indicative vs. Implied Par Coupon & Risk Probabilities
+### Implied Par Coupon & Risk Sensitivities
 ![Indicative vs. Implied Par Coupon & Risk Probabilities](assets/par_coupon_sensitivity.png)
