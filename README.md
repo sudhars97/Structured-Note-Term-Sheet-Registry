@@ -2,26 +2,28 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sudhars97/Structured-Note-Term-Sheet-Registry/blob/main/notebooks/Term_Sheet_Registry_PV.ipynb)
 
-A reproducible Google Colab research project combining a **JSON/MongoDB-ready structured-note term-sheet registry** with a **risk-neutral Monte Carlo present-value (PV) pricer, implied par-coupon solver, and DuckDB audit store**.
+A JSON term-sheet registry, a risk-neutral Monte Carlo pricer with an exact par-coupon solution, and a DuckDB audit store for four illustrative autocallable notes.
 
-## Key Components
-- **Versioned Term-Sheet Registry (`registry/term_sheets.jsonl`):** Validates and loads 4 autocallable note structures (weighted basket, step-down worst-of, defensive deep-barrier, and stress-correlation clone).
-- **Risk-Neutral PV & Par-Coupon Engine:** Discounts all coupon and redemption cash flows at `r = 4.50%` across 25,000 antithetic paths and solves for the fair par coupon (`E[PV] = 1.00`).
-- **Hybrid Storage:** JSONL document metadata paired with Apache Parquet and DuckDB (`valuation_runs`) for analytical queries.
+## Results (market data as of 2026-12-18)
 
-## Valuation & Calibration Results
+| Note | Structure | Indicative cpn p.a. | PV | Std. error | Par cpn p.a. | Call prob. | KI prob. | WAL (yrs) | 5th pct PV |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| NOTE-001 | Classic Weighted Autocall | 9.00% | 1.0280 | 0.0002 | 4.91% | 83.67% | 0.51% | 0.7282 | 1.0111 |
+| NOTE-002 | Step-Down Worst-Of Autocall | 13.00% | 1.0328 | 0.0010 | 9.89% | 61.74% | 11.95% | 1.3338 | 0.6212 |
+| NOTE-003 | Defensive Deep-Barrier Worst-Of | 10.00% | 1.0222 | 0.0007 | 7.79% | 53.10% | 3.64% | 1.4164 | 0.9387 |
+| NOTE-004 | Step-Down Worst-Of (Stress Corr) | 13.00% | 1.0302 | 0.0010 | 9.88% | 67.42% | 10.97% | 1.2146 | 0.6268 |
 
-| Note ID | Structure | Indic. Cpn (p.a.) | PV Price | Par Cpn (p.a.) | Call Prob | KI Prob | WAL (Yrs) | 5th Pct PV |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| NOTE-001 | Classic Weighted Autocall | 0.0900 | 1.0274 | 0.0475 | 0.8673 | 0.0034 | 0.6787 | 1.0111 |
-| NOTE-002 | Step-Down Worst-Of Autocall | 0.1300 | 1.0396 | 0.0909 | 0.6902 | 0.1133 | 1.2399 | 0.6391 |
-| NOTE-003 | Defensive Deep-Barrier Worst-Of | 0.1000 | 1.0265 | 0.0730 | 0.6094 | 0.0338 | 1.3241 | 0.9387 |
-| NOTE-004 | Step-Down Worst-Of (Stress Corr) | 0.1300 | 1.0367 | 0.0914 | 0.7190 | 0.1098 | 1.1672 | 0.6432 |
+![Payoff distributions](assets/pv_payoff_violin.png)
 
-## Visual Diagnostics
+![Coupons and probabilities](assets/par_coupon_sensitivity.png)
 
-### Primary Note Payoff Density & Risk Boundaries
-![Structured Note Payoff Densities & Risk Boundaries](assets/pv_payoff_alternative_violin.png)
+## Run it
+Open the notebook in Colab and choose *Runtime > Run all*. It needs access to Google Drive and Yahoo Finance.
+See [METHODOLOGY.md](METHODOLOGY.md) for the model.
 
-### Implied Par Coupon & Risk Sensitivities
-![Indicative vs. Implied Par Coupon & Risk Probabilities](assets/par_coupon_sensitivity.png)
+## Limitations
+- PVs exclude issuer credit spread, funding cost, fees and hedging margin, so they are not issue or dealable prices.
+- Constant historical volatility and correlation; no implied surface, skew or stochastic volatility.
+- Flat risk-free rate and a constant trailing dividend yield.
+- Observation dates are evenly spaced model dates, not a holiday calendar.
+- Research prototype, not investment advice.
